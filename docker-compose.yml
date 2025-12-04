@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  market_db:
+    image: postgres:16
+    container_name: SuperMercado_Git
+    restart: always
+    environment:
+      POSTGRES_USER: super_user
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: supermercado_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init-scripts:/docker-entrypoint-initdb.d
